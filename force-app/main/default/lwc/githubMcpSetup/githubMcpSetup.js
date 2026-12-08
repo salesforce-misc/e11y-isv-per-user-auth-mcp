@@ -10,10 +10,12 @@ const STEP_LABELS = {
   oauthApp: "Create a GitHub OAuth App",
   credentials: "Client credentials",
   authenticate: "Connect your GitHub account",
+  trustedUrl: "Set up GitHub as a trusted URL",
   next: "Next steps"
 };
 
-// Steps the page can check. "Next steps" happen elsewhere in Setup.
+// Steps the page can check. The trusted URL is optional and can't be
+// checked from here, and "Next steps" happen elsewhere in Setup.
 const TRACKED_STEP_COUNT = 4;
 
 const GITHUB_NEW_OAUTH_APP_URL = "https://github.com/settings/applications/new";
@@ -23,6 +25,12 @@ const GITHUB_NEW_OAUTH_APP_URL = "https://github.com/settings/applications/new";
 // Registry itself.
 const AGENTFORCE_REGISTRY_URL = "/lightning/setup/AgentforceRegistry/home";
 
+const TRUSTED_URLS_SETUP_URL = "/lightning/setup/SecurityCspTrustedSite/home";
+const TRUSTED_URL_API_NAME = "GitHub_MCP";
+const TRUSTED_URL_VALUE = "https://github.com";
+const TRUSTED_URL_DESCRIPTION =
+  "Added for the GitHub MCP server. Lets GitHub URLs display in Agentforce responses instead of [redacted].";
+
 function reduceError(error) {
   return error?.body?.message || error?.message || "Unknown error";
 }
@@ -31,6 +39,10 @@ export default class GithubMcpSetup extends LightningElement {
   labels = STEP_LABELS;
   githubNewAppUrl = GITHUB_NEW_OAUTH_APP_URL;
   registryUrl = AGENTFORCE_REGISTRY_URL;
+  trustedUrlsSetupUrl = TRUSTED_URLS_SETUP_URL;
+  trustedUrlApiName = TRUSTED_URL_API_NAME;
+  trustedUrlValue = TRUSTED_URL_VALUE;
+  trustedUrlDescription = TRUSTED_URL_DESCRIPTION;
 
   status;
   error;
@@ -130,6 +142,12 @@ export default class GithubMcpSetup extends LightningElement {
 
   get authenticateState() {
     return this.stepState("authenticate", this.isConnected);
+  }
+
+  // Whether the trusted URL exists can't be read from this page, so the
+  // step never counts as done.
+  get trustedUrlState() {
+    return this.stepState("trustedUrl", false);
   }
 
   get nextStepsState() {
