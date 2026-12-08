@@ -96,6 +96,7 @@ describe("c-github-mcp-setup", () => {
       oauthApp: "upcoming",
       credentials: "upcoming",
       authenticate: "upcoming",
+      trustedUrl: "upcoming",
       next: "upcoming"
     });
     expect(query(element, ".permission-help")).not.toBeNull();
@@ -228,6 +229,30 @@ describe("c-github-mcp-setup", () => {
       "/lightning/setup/AgentforceRegistry/home"
     );
     expect(link.target).toBe("_blank");
+  });
+
+  it("offers an optional trusted URL step that links to Trusted URLs setup", async () => {
+    const element = await render(statusWith());
+
+    const link = query(element, ".trusted-url-link");
+    expect(link.getAttribute("href")).toBe(
+      "/lightning/setup/SecurityCspTrustedSite/home"
+    );
+    expect(link.target).toBe("_blank");
+    expect(query(element, ".trusted-url-help").textContent).toContain(
+      "Optional, but recommended."
+    );
+    const instructions = query(
+      element,
+      ".trusted-url-instructions"
+    ).textContent;
+    expect(instructions).toContain("https://github.com");
+    expect(instructions).toContain("GitHub MCP server");
+    expect(instructions).not.toContain("images");
+    expect(stepStates(element).trustedUrl).toBe("upcoming");
+    expect(query(element, ".progress-summary").textContent).toContain(
+      "of 4 setup steps done"
+    );
   });
 
   it("shows an error when the status can't be loaded", async () => {

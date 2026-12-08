@@ -211,8 +211,58 @@
 
     <c-github-mcp-setup-step
       class="slds-m-top_small slds-show"
-      data-step="next"
+      data-step="trustedUrl"
       number="5"
+      label={labels.trustedUrl}
+      state={trustedUrlState}
+    >
+      <p class="slds-m-bottom_small trusted-url-help">
+        <strong>Optional, but recommended.</strong> Setting up GitHub as a
+        trusted URL lets GitHub URLs display in Agentforce responses. Without
+        it, they appear as [redacted]. Following these steps creates a CSP
+        Trusted Site in this org.
+      </p>
+      <ol
+        class="slds-list_ordered slds-m-bottom_small trusted-url-instructions"
+      >
+        <li>
+          Open&nbsp;
+          <a
+            class="trusted-url-link"
+            href={trustedUrlsSetupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            >Trusted URLs in Setup</a
+          >&nbsp;and click <strong>New Trusted URL</strong>.
+        </li>
+        <li>
+          Enter the values below, leave every other CSP directive unchecked, and
+          save.
+          <ul class="slds-list_dotted">
+            <li>API name: <strong>{trustedUrlApiName}</strong></li>
+            <li>URL: <strong>{trustedUrlValue}</strong></li>
+            <li>Active: checked</li>
+            <li>Description: <strong>{trustedUrlDescription}</strong></li>
+            <li>Context: <strong>All</strong></li>
+            <li>CSP directive: <strong>img-src</strong> only</li>
+          </ul>
+        </li>
+        <li>
+          To check it later, return to&nbsp;
+          <a
+            href={trustedUrlsSetupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            >Trusted URLs</a
+          >&nbsp;and open <strong>{trustedUrlApiName}</strong>.
+        </li>
+      </ol>
+    </c-github-mcp-setup-step>
+
+    <c-github-mcp-setup-step
+      class="slds-m-top_small slds-show"
+      data-step="next"
+      number="6"
       label={labels.next}
       state={nextStepsState}
     >
